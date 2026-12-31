@@ -1,0 +1,70 @@
+IF YOU WANT TO SKIP OVER  PIXEL WHEN USING SubBladeWithList, THEY STILL NEED TO BE ASSIGNED ON A "DUMMY" BLADE LIKE THIS
+
+  SubBladeWithList<19, 34, 49>(WS281XBladePtr<95, bladePin, Color8::GRB, PowerPINS<bladePowerPin2, bladePowerPin3> >() ),
+  SubBladeWithList<79, 94>(NULL),
+  SubBladeWithList<0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,  20,21,22,23,24,25,26,27,28,29,30,31,32,33,  35,36,37,38,39,40,41,42,43,44,45,46,47,48,  50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,  80,81,82,83,84,85,86,87,88,89,90,91,92,93  >(NULL),
+
+...... ANNOYING. Let's fix it, shall we? (since Im the one who invented it in the first place!)
+
+
+BladeConfig blades[] = {
+  { 0,
+    // Main
+    SubBlade(31, 143, WS281XBladePtr<144, bladePin, Color8::GRB, PowerPINS<bladePowerPin2, bladePowerPin3>>()),
+
+    // Middle
+    SubBladeWithList<3, 7, 11, 14, 18, 22, 26, 29>(NULL),
+
+    // Inner
+    SubBladeWithList<0, 4, 8, 15, 19, 23>(NULL),
+
+    // Outer
+    SubBladeWithList<1, 2, 5, 6, 9, 10, 12, 13, 16, 17, 20, 21, 24, 25, 27, 28>(NULL),
+
+    CONFIGARRAY(presets)
+  }
+};
+
+69-pix MTRX
+
+SubBladeWithList<
+  // Row 1 (left-to-right)
+  0, 1, 2, 3, 4,
+  // Row 2 (right-to-left)
+  11, 10, 9, 8, 7, 6, 5,
+  // Row 3 (left-to-right)
+  12, 13, 14, 15, 16, 17, 18, 19, 20,
+  // Row 4 (right-to-left)
+  29, 28, 27, 26, 25, 24, 23, 22, 21,
+  // Row 5 (left-to-right)
+  30, 31, 32, 33, 34, 35, 36, 37, 38,
+  // Row 6 (right-to-left)
+  47, 46, 45, 44, 43, 42, 41, 40, 39,
+  // Row 7 (left-to-right)
+  48, 49, 50, 51, 52, 53, 54, 55, 56,
+  // Row 8 (right-to-left)
+  63, 62, 61, 60, 59, 58, 57,
+  // Row 9 (left-to-right)
+  64, 65, 66, 67, 68>
+  (WS281XBladePtr<69, bladePin, Color8::GRB, PowerPINS<bladePowerPin2, bladePowerPin3>>()),
+
+
+
+#ifdef CONFIG_STYLES
+
+
+InMemoryDisplay<9, 9, 3> matrix_display;
+StandardColorDisplayController<9, 9> matrix_display_controller(&matrix_display);
+NAME_INSTANCE(matrix_display, MYMATRIX);
+
+#endif
+
+
+Preset presets[] = {
+  { "YourFont", "tracks/track.wav",
+    StylePtr<DisplayStyle<MYMATRIX>>(),
+    "Scrolling HELLO WORLD"
+  },
+};
+
+https://drive.google.com/file/d/1jxWwYxH3bceXqLk9FXL7aIXlRjteMAyi/view
