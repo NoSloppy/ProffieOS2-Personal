@@ -1,5 +1,5 @@
 /*
-saber_BC_buttons.h
+saber_BC_buttons_personal.h
   http://fredrik.hubbe.net/lightsaber/proffieos.html
   Copyright (c) 2016-2019 Fredrik Hubinette
   Copyright (c) 2023-2025 Brian Conner with contributions by:
